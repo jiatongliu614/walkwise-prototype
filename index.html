@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WalkWise Prototype</title>
+    <link rel="stylesheet" href="styles.css?v=route-clearance-1">
+  </head>
+  <body>
+    <main class="prototype-stage" aria-label="WalkWise prototype" data-i18n-aria-label="appPrototype">
+      <section class="phone" aria-label="Mobile app prototype" data-i18n-aria-label="mobilePrototype">
+        <header class="phone-top">
+          <div class="signal-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span>7:42 PM</span>
+          <div class="battery" aria-hidden="true"><span></span></div>
+        </header>
+
+        <section class="app-header">
+          <button class="back-button" id="backButton" type="button" aria-label="Go back" data-i18n-aria-label="goBack" hidden>
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="title-block">
+            <p class="eyebrow">WalkWise</p>
+            <h1 id="screenTitle">Around you</h1>
+          </div>
+          <div class="home-language-control">
+            <button class="home-language-button" id="homeLanguageButton" data-language-toggle type="button" aria-expanded="false" aria-controls="homeLanguageMenu" aria-label="Display language" data-i18n-aria-label="displayLanguage">
+              <svg class="language-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M4.5 12h15"></path>
+                <path d="M12 4c2 2.2 3 4.8 3 8s-1 5.8-3 8"></path>
+                <path d="M12 4c-2 2.2-3 4.8-3 8s1 5.8 3 8"></path>
+              </svg>
+              <span data-selected-language-name="short">EN</span>
+            </button>
+            <div class="language-menu home-language-menu" id="homeLanguageMenu" data-language-menu role="listbox" aria-label="Display language" data-i18n-aria-label="displayLanguage" hidden>
+              <button class="active" data-language="en" type="button" role="option" aria-selected="true">
+                <strong>English</strong>
+                <small>EN</small>
+              </button>
+              <button data-language="zh" type="button" role="option" aria-selected="false">
+                <strong>中文</strong>
+                <small>ZH</small>
+              </button>
+              <button data-language="id" type="button" role="option" aria-selected="false">
+                <strong>Bahasa</strong>
+                <small>ID</small>
+              </button>
+              <button data-language="vi" type="button" role="option" aria-selected="false">
+                <strong>Tiếng Việt</strong>
+                <small>VI</small>
+              </button>
+              <button data-language="ja" type="button" role="option" aria-selected="false">
+                <strong>日本語</strong>
+                <small>JA</small>
+              </button>
+              <button data-language="ko" type="button" role="option" aria-selected="false">
+                <strong>한국어</strong>
+                <small>KO</small>
+              </button>
+              <button data-language="es" type="button" role="option" aria-selected="false">
+                <strong>Español</strong>
+                <small>ES</small>
+              </button>
+              <button data-language="ar" type="button" role="option" aria-selected="false">
+                <strong>العربية</strong>
+                <small>AR</small>
+              </button>
+            </div>
+          </div>
+          <button class="safety-toggle" id="safetyToggle" type="button" aria-pressed="true" aria-label="Toggle nearby alerts" data-i18n-aria-label="toggleAlerts">
+            <span class="toggle-track"><span class="toggle-knob"></span></span>
+            <span id="safetyToggleText">Alerts on</span>
+          </button>
+        </section>
+
+        <section class="privacy-banner">
+          <p id="homeHint"><strong>Reports show general areas, not exact spots.</strong></p>
+        </section>
+
+        <section class="screen-stack">
+          <article class="screen active" id="homeScreen" data-screen="home" aria-labelledby="homeHeading">
+            <div class="map-card" aria-label="Mock map showing approximate alert area" data-i18n-aria-label="mockMap">
+              <div class="map-layer" id="mapLayer">
+                <div class="map-content">
+                <div class="map-grid"></div>
+                <div class="green-space north-lawn">Lawn</div>
+                <div class="green-space south-court">Court</div>
+                <div class="building building-one">Menzies</div>
+                <div class="building building-two">Lecture hall</div>
+                <div class="building building-three">Cafes</div>
+                <div class="building building-four">Residence</div>
+                <div class="map-zone campus-core">Campus core</div>
+                <div class="map-zone quiet-walk">Quiet path</div>
+                <div class="road-band road-north"></div>
+                <div class="road-band road-east"></div>
+                <div class="road-band road-diagonal"></div>
+                <div class="road-band road-south"></div>
+                <div class="road-band road-west"></div>
+                <div class="road-band road-perimeter-east"></div>
+                <div class="walkway walkway-one"></div>
+                <div class="walkway walkway-two"></div>
+                <div class="walkway walkway-three"></div>
+                <div class="crossing crossing-one"></div>
+                <div class="crossing crossing-two"></div>
+                <div class="place place-station" data-i18n="placeStation">Station</div>
+                <div class="place place-library" data-i18n="placeLibrary">Library</div>
+                <div class="place place-security" data-i18n="placeSecurity">Security</div>
+                <div class="place place-stop" data-i18n="placeBusStop">Bus stop</div>
+                <div class="minor-label label-underpass" data-i18n="placeUnderpass">Underpass</div>
+                <div class="minor-label label-open" data-i18n="placeOpenPlaza">Open plaza</div>
+                <div class="user-marker" aria-label="Your approximate location" data-i18n-aria-label="yourApproxLocation"></div>
+                <button class="risk-bubble primary-risk" data-map-alert="primary" type="button" aria-label="Show Campus Walk report, approximately 250 metres away">
+                  <span class="risk-core"></span>
+                  <span class="risk-distance" id="primaryRiskDistance">250m</span>
+                </button>
+                <button class="risk-bubble secondary-risk" data-map-alert="secondary" type="button" aria-label="Show Bus loop entrance report, approximately 180 metres away">
+                  <span class="risk-core"></span>
+                  <span class="risk-distance" id="secondaryRiskDistance">180m</span>
+                </button>
+                <button class="risk-bubble user-report-risk" id="userReportMapPoint" data-user-report-marker type="button" aria-label="Your recent update" data-i18n-aria-label="yourRecentUpdate" hidden>
+                  <span class="risk-core"></span>
+                  <span class="risk-distance" data-i18n="userUpdateEyebrow">Your update</span>
+                </button>
+                </div>
+              </div>
+              <div class="map-legend">
+                <span><i class="legend-dot user"></i><span data-i18n="legendYou">You</span></span>
+                <span><i class="legend-dot confirmed"></i><span data-i18n="legendRepeated">Repeated</span></span>
+                <span><i class="legend-dot unverified"></i><span data-i18n="legendUnverified">Unverified</span></span>
+              </div>
+              <div class="map-controls" aria-label="Map zoom controls" data-i18n-aria-label="mapZoomControls">
+                <button id="zoomInButton" type="button" aria-label="Zoom in map" data-i18n-aria-label="zoomIn">+</button>
+                <span id="zoomLevel">100%</span>
+                <button id="zoomOutButton" type="button" aria-label="Zoom out map" data-i18n-aria-label="zoomOut">-</button>
+              </div>
+              <div class="map-location-status" aria-live="polite">
+                <strong id="locationStatus">Mock position</strong>
+                <small id="locationDetail">Simulated distances</small>
+              </div>
+              <button class="map-location-button" id="useLocationButton" type="button" aria-label="Use live location">
+                <span aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="status-strip">
+              <div>
+                <span data-i18n="statusReports">Reports</span>
+                <strong id="activeAlertCount">2</strong>
+              </div>
+              <div>
+                <span data-i18n="statusClosest">Closest</span>
+                <strong id="closestDistance">180m</strong>
+              </div>
+              <div>
+                <span data-i18n="statusConfirmed">Confirmed</span>
+                <strong data-i18n="statusConfirmedValue">1 area</strong>
+              </div>
+            </div>
+
+            <section class="user-report-card" id="userReportCard" hidden>
+              <div>
+                <p class="eyebrow" data-i18n="userUpdateEyebrow">Your update</p>
+                <h3 id="userReportTitle">Your anonymous update is visible nearby.</h3>
+                <p id="userReportCopy">It appears as an approximate area and expires automatically.</p>
+              </div>
+              <div class="user-report-actions">
+                <button class="ghost-button" type="button" data-report-action="gone" data-i18n="markNoLongerVisibleButton">No longer visible</button>
+                <button class="ghost-button" type="button" data-report-action="withdraw" data-i18n="withdrawUpdateButton">Withdraw update</button>
+              </div>
+            </section>
+
+            <section class="active-route-card" id="activeRouteCard" hidden>
+              <div>
+                <p class="eyebrow" data-i18n="activeRouteEyebrow">Active route</p>
+                <h3 id="activeRouteName">Main road around report area</h3>
+                <p id="activeRouteCopy">Route comparison is ready. You can return to it without reopening actions.</p>
+              </div>
+              <button class="ghost-button" data-nav="route" type="button" data-i18n="resumeRouteButton">Resume route</button>
+            </section>
+
+            <div class="section-heading report-list-heading">
+              <p class="eyebrow" data-i18n="nearbyReportsEyebrow">Nearby reports</p>
+              <h2 id="homeHeading">Reports around you</h2>
+            </div>
+            <section class="mini-feed" aria-label="Nearby alert list" data-i18n-aria-label="nearbyAlertList">
+              <article class="feed-card alert-card confirmed priority-card expanded">
+                <button class="feed-item feed-summary priority-summary priority-collapsed-summary" data-feed-toggle type="button" aria-expanded="true" aria-controls="campusFeedDetails">
+                  <span>
+                    <strong data-i18n="primaryCollapsedTitle">Campus Walk alert</strong>
+                    <small id="primaryCollapsedDistance">Approx. 250m</small>
+                  </span>
+                  <span class="compact-expiry">
+                    <span id="primaryCollapsedExpiry">18 min left</span>
+                    <span class="feed-chevron" aria-hidden="true"></span>
+                  </span>
+                </button>
+                <div class="priority-detail-panel" id="campusFeedDetails">
+                  <span class="card-topline">
+                    <span class="confidence-pill" data-i18n="primaryPill">Confirmed nearby</span>
+                    <span id="primaryExpiry">18 min left</span>
+                  </span>
+                  <h2 data-i18n="primaryFeedTitle">Reports near Campus Walk</h2>
+                  <p><span id="primaryFeedDistance">Approx. 250m</span><span id="primaryFeedCopyRest"> from you. Several recent reports are clustered in a general area, not an exact spot.</span></p>
+                  <dl>
+                    <div><dt data-i18n="whyShown">Why shown</dt><dd data-i18n="primaryWhy">3 separate reports</dd></div>
+                    <div><dt data-i18n="lastReport">Last report</dt><dd data-i18n="primaryLast">4 min ago</dd></div>
+                  </dl>
+                  <div class="action-row feed-actions">
+                    <button class="primary-button" data-nav="actions" data-alert-key="primary" type="button" data-i18n="viewActionOptionsButton">Action options</button>
+                    <button class="ghost-button" data-nav="details" data-alert-key="primary" type="button" data-i18n="detailsButton">Details</button>
+                  </div>
+                  <button class="collapse-link" data-feed-toggle type="button" aria-expanded="true" aria-controls="campusFeedDetails">
+                    <span data-i18n="hideDetail">Hide detail</span> <span class="feed-chevron" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </article>
+              <article class="feed-card alert-card unverified compact-alert-card">
+                <button class="feed-item feed-summary compact-summary" data-feed-toggle type="button" aria-expanded="false" aria-controls="busFeedDetails">
+                  <span>
+                    <strong data-i18n="secondaryCollapsedTitle">Bus loop alert</strong>
+                    <small id="secondaryFeedDistance">Approx. 180m</small>
+                  </span>
+                  <span class="compact-expiry">
+                    <span id="secondaryExpiry">12 min left</span>
+                    <span class="feed-chevron" aria-hidden="true"></span>
+                  </span>
+                </button>
+                <div class="feed-detail-panel" id="busFeedDetails" hidden>
+                  <span class="card-topline">
+                    <span class="confidence-pill amber-pill" data-i18n="secondaryPill">Unverified</span>
+                    <span id="secondaryExpandedExpiry">12 min left</span>
+                  </span>
+                  <h2 data-i18n="secondaryFeedTitle">Report near Bus loop entrance</h2>
+                  <p data-i18n="secondaryFeedCopy">One structured report is visible while it waits for confirmation.</p>
+                  <dl>
+                    <div><dt data-i18n="whyShown">Why shown</dt><dd data-i18n="secondaryWhy">1 report so far</dd></div>
+                    <div><dt data-i18n="lastReport">Last report</dt><dd data-i18n="secondaryLast">6 min ago</dd></div>
+                  </dl>
+                  <div class="action-row feed-actions">
+                    <button class="primary-button" data-nav="actions" data-alert-key="secondary" type="button" data-i18n="viewActionOptionsButton">Action options</button>
+                    <button class="ghost-button" data-nav="details" data-alert-key="secondary" type="button" data-i18n="detailsButton">Details</button>
+                  </div>
+                  <button class="collapse-link" data-feed-toggle type="button" aria-expanded="false" aria-controls="busFeedDetails">
+                    <span data-i18n="hideDetail">Hide detail</span> <span class="feed-chevron" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </article>
+            </section>
+          </article>
+
+          <article class="screen" id="detailsScreen" data-screen="details" aria-labelledby="detailsHeading">
+            <section class="detail-hero">
+              <span class="confidence-pill" id="detailConfidencePill">Multiple nearby reports</span>
+              <h2 id="detailsHeading">Campus Walk report</h2>
+              <p id="detailSummary">Temporary community report near Campus Walk. No exact person location is shown.</p>
+            </section>
+
+            <dl class="detail-grid">
+              <div>
+                <dt data-i18n="detailCategoryLabel">Category</dt>
+                <dd id="detailCategory">Following or harassing pedestrians</dd>
+              </div>
+              <div>
+                <dt data-i18n="detailConfidenceLabel">Confidence</dt>
+                <dd id="detailConfidence">3 independent reports</dd>
+              </div>
+              <div>
+                <dt data-i18n="detailAgeLabel">Age</dt>
+                <dd id="detailAge">Latest report 4 min ago</dd>
+              </div>
+              <div>
+                <dt data-i18n="detailExpiryLabel">Expiry</dt>
+                <dd id="detailCountdown">18 min left</dd>
+              </div>
+            </dl>
+
+            <section class="timeline-card">
+              <h3 data-i18n="reportTimeline">Report timeline</h3>
+              <ol id="detailTimeline">
+                <li><span>7:24 PM</span> First structured report created an unverified alert.</li>
+                <li><span>7:31 PM</span> Independent confirmation increased confidence.</li>
+                <li><span>7:38 PM</span> Third report extended the alert window.</li>
+              </ol>
+            </section>
+
+            <div class="action-row">
+              <button class="primary-button" data-nav="report" type="button" data-i18n="reportUpdateButton">Report update</button>
+              <button class="ghost-button" data-nav="actions" type="button" data-i18n="viewActionOptionsButton">Action options</button>
+            </div>
+          </article>
+
+          <article class="screen" id="routeScreen" data-screen="route" aria-labelledby="routeHeading">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="routePlanningEyebrow">Route planning</p>
+              <h2 id="routeHeading">Choose a walking option</h2>
+            </div>
+
+            <section class="trip-card" aria-labelledby="tripSetupTitle">
+              <h3 id="tripSetupTitle" data-i18n="tripSetupTitle">Trip</h3>
+              <div class="trip-fields">
+                <div>
+                  <span data-i18n="tripFromLabel">From</span>
+                  <strong data-i18n="tripFromValue">Your current location</strong>
+                </div>
+                <label class="destination-field">
+                  <span data-i18n="tripToLabel">To</span>
+                  <span class="destination-input-row">
+                    <input id="destinationInput" type="text" value="Library" data-i18n-placeholder="destinationSearchPlaceholder" aria-label="Destination">
+                    <button id="setDestinationButton" type="button" data-i18n="setDestinationButton">Set</button>
+                  </span>
+                </label>
+              </div>
+              <p data-i18n="destinationRecentLabel">Recent places</p>
+              <div class="destination-picker" aria-label="Recent destinations">
+                <button data-route-destination="library" type="button" aria-pressed="true" data-i18n="destinationLibrary">Library</button>
+                <button data-route-destination="station" type="button" aria-pressed="false" data-i18n="destinationStation">Station</button>
+                <button data-route-destination="busStop" type="button" aria-pressed="false" data-i18n="destinationBusStop">Bus stop</button>
+                <button data-route-destination="security" type="button" aria-pressed="false" data-i18n="destinationSecurity">Security</button>
+              </div>
+            </section>
+
+            <section class="route-map-card" data-route-view="planned" data-destination="library" aria-label="Mock route map" data-i18n-aria-label="mockRouteMap">
+              <div class="map-layer route-map-layer" id="routeMapLayer">
+                <div class="map-content route-map-content">
+                  <div class="map-grid"></div>
+                  <div class="green-space north-lawn">Lawn</div>
+                  <div class="green-space south-court">Court</div>
+                  <div class="building building-one">Menzies</div>
+                  <div class="building building-two">Lecture hall</div>
+                  <div class="building building-three">Cafes</div>
+                  <div class="building building-four">Residence</div>
+                  <div class="map-zone campus-core">Campus core</div>
+                  <div class="map-zone quiet-walk">Quiet path</div>
+                  <div class="road-band road-north"></div>
+                  <div class="road-band road-east"></div>
+                  <div class="road-band road-diagonal"></div>
+                  <div class="road-band road-south"></div>
+                  <div class="road-band road-west"></div>
+                  <div class="road-band road-perimeter-east"></div>
+                  <div class="walkway walkway-one"></div>
+                  <div class="walkway walkway-two"></div>
+                  <div class="walkway walkway-three"></div>
+                  <div class="crossing crossing-one"></div>
+                  <div class="crossing crossing-two"></div>
+                  <div class="place place-station" data-i18n="placeStation">Station</div>
+                  <div class="place place-library" data-i18n="placeLibrary">Library</div>
+                  <div class="place place-security" data-i18n="placeSecurity">Security</div>
+                  <div class="place place-stop" data-i18n="placeBusStop">Bus stop</div>
+                  <div class="minor-label label-underpass" data-i18n="placeUnderpass">Underpass</div>
+                  <div class="minor-label label-open" data-i18n="placeOpenPlaza">Open plaza</div>
+                  <div class="risk-bubble primary-risk route-risk-bubble route-primary-risk" aria-hidden="true">
+                    <span class="risk-core"></span>
+                    <span class="risk-distance" id="routePrimaryRiskDistance">250m</span>
+                  </div>
+                  <div class="risk-bubble secondary-risk route-risk-bubble route-secondary-risk" aria-hidden="true">
+                    <span class="risk-core"></span>
+                    <span class="risk-distance" id="routeSecondaryRiskDistance">180m</span>
+                  </div>
+                  <div class="route-focus-marker focus-staffed-marker" data-focus-marker="staffed">Staffed help</div>
+                  <div class="route-focus-marker focus-main-marker" data-focus-marker="main">Main road</div>
+                  <div class="route-focus-marker focus-transit-marker" data-focus-marker="transit">Transit nearby</div>
+                  <svg class="route-lines" viewBox="0 0 337 350" aria-hidden="true">
+                    <polyline class="route-line main-route-line" id="mainRouteLine" points="174,252 174,286 304,286 304,104 321,104"></polyline>
+                    <polyline class="route-line direct-route-line" id="directRouteLine" points="174,252 200,139 321,104"></polyline>
+                    <polyline class="route-line preference-route-line staffed-preference-line" id="staffedRouteLine" points="174,252 174,286 304,286 304,104 321,104"></polyline>
+                    <polyline class="route-line preference-route-line main-preference-line" id="mainFocusRouteLine" points="174,252 174,286 304,286 304,104 321,104"></polyline>
+                    <polyline class="route-line preference-route-line transit-preference-line" id="transitRouteLine" points="174,252 174,286 304,286 304,104 321,104"></polyline>
+                  </svg>
+                  <div class="user-marker route-user-marker" aria-hidden="true"></div>
+                  <div class="route-point route-start" data-i18n="legendYou">You</div>
+                  <div class="route-point route-end" id="routeEndLabel">Library</div>
+                  <div class="route-label active-route-label" id="activeRouteLabel">Suggested route</div>
+                  <div class="route-alert-label">Report area</div>
+                </div>
+              </div>
+              <div class="map-controls route-map-controls" aria-label="Route map zoom controls">
+                <button id="routeZoomInButton" type="button" aria-label="Zoom in route map">+</button>
+                <span id="routeZoomLevel">100%</span>
+                <button id="routeZoomOutButton" type="button" aria-label="Zoom out route map">-</button>
+              </div>
+            </section>
+
+            <section class="route-explain-card" aria-live="polite">
+              <div>
+                <span>Planned route</span>
+                <strong id="routeSummaryTitle">Avoids the current report area</strong>
+              </div>
+              <ul id="routeReasonList">
+                <li>Keeps more distance from the current report area.</li>
+              </ul>
+            </section>
+
+            <section class="route-preferences">
+              <div>
+                <h3 data-i18n="routePreferenceTitle">Route focus</h3>
+                <p id="routeOptimizationNote" data-i18n="routePreferenceCopy">Optional priorities can adjust the suggested route.</p>
+              </div>
+              <div class="route-preference-grid">
+                <button class="route-preference" data-route-preference="staffed" type="button" aria-pressed="false">
+                  <span class="preference-icon staff-icon" aria-hidden="true"></span>
+                  <span data-i18n="prefStaffed">Staffed help</span>
+                </button>
+                <button class="route-preference" data-route-preference="main" type="button" aria-pressed="false">
+                  <span class="preference-icon main-road-icon" aria-hidden="true"></span>
+                  <span data-i18n="prefMainRoads">Main roads</span>
+                </button>
+                <button class="route-preference" data-route-preference="transit" type="button" aria-pressed="false">
+                  <span class="preference-icon transit-icon" aria-hidden="true"></span>
+                  <span data-i18n="prefTransit">Transit nearby</span>
+                </button>
+              </div>
+            </section>
+
+            <button class="route-choice selected" data-route-choice="main" type="button">
+              <div>
+                <h3 data-i18n="mainRoadOption">Main-road option</h3>
+                <p data-i18n="mainRoadCopy">About 7 min. Avoids the repeated report and passes staffed areas.</p>
+              </div>
+              <span data-i18n="recommendedBadge">Recommended</span>
+            </button>
+
+            <button class="route-choice comparison-choice" data-route-choice="direct" type="button">
+              <div>
+                <h3 data-i18n="directPath">Shorter comparison</h3>
+                <p data-i18n="directPathCopy">About 5 min. A more direct path shown only for comparison.</p>
+              </div>
+              <span data-i18n="lessContextBadge">Compare only</span>
+            </button>
+
+            <section class="emergency-card" aria-labelledby="routeEmergencyTitle">
+              <h3 id="routeEmergencyTitle" data-i18n="emergencyHelpTitle">Need help now?</h3>
+              <p data-i18n="emergencyHelpCopy">If this feels immediate, use emergency help. This prototype will not place a real call.</p>
+              <button class="danger-button full-width" data-emergency-action type="button" data-i18n="emergencyCallButton">Call 000</button>
+            </section>
+          </article>
+
+          <article class="screen" id="reportScreen" data-screen="report" aria-labelledby="reportHeading">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="anonymousReportEyebrow">Anonymous structured report</p>
+              <h2 id="reportHeading">What did you observe?</h2>
+            </div>
+
+            <form class="report-form" id="reportForm">
+              <fieldset>
+                <legend data-i18n="categoryLegend">Category</legend>
+                <div class="option-grid" data-field="category">
+                  <button class="option selected" type="button" data-value="Aggressive shouting">Aggressive shouting</button>
+                  <button class="option" type="button" data-value="Following or harassment">Following or harassment</button>
+                  <button class="option" type="button" data-value="Blocking path">Blocking path</button>
+                  <button class="option" type="button" data-value="Fight or assault">Fight or assault</button>
+                  <button class="option" type="button" data-value="Dangerous object">Dangerous object</button>
+                  <button class="option" type="button" data-value="Vehicle or scooter hazard">Vehicle / scooter risk</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="statusLegend">Status</legend>
+                <div class="segmented" data-field="status">
+                  <button class="segment selected" type="button" data-value="Happening now">Now</button>
+                  <button class="segment" type="button" data-value="Happened recently">Recent</button>
+                  <button class="segment" type="button" data-value="No longer visible">Gone</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="movementLegend">Movement</legend>
+                <div class="segmented" data-field="movement">
+                  <button class="segment selected" type="button" data-value="Fixed area">Fixed</button>
+                  <button class="segment" type="button" data-value="Moving slowly">Moving</button>
+                  <button class="segment" type="button" data-value="Unknown">Unknown</button>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend data-i18n="urgencyLegend">Urgency</legend>
+                <div class="option-stack" data-field="urgency">
+                  <button class="option selected" type="button" data-value="Concerning but not immediate danger">Concerning, not immediate danger</button>
+                  <button class="option" type="button" data-value="I feel unsafe nearby">I feel unsafe nearby</button>
+                  <button class="option" type="button" data-value="Someone may be in immediate danger">Someone may be in immediate danger</button>
+                </div>
+              </fieldset>
+
+              <button class="primary-button full-width" type="submit" data-i18n="submitMockReport">Submit update</button>
+            </form>
+          </article>
+
+          <article class="screen" id="receiptScreen" data-screen="receipt" aria-labelledby="receiptHeading">
+            <section class="receipt-card">
+              <div class="receipt-icon" aria-hidden="true"></div>
+              <p class="eyebrow" data-i18n="reportReceivedEyebrow">Report received</p>
+              <h2 id="receiptHeading">Thanks. Your report was added.</h2>
+              <p data-i18n="receiptCopy">Received. Thank you for the update.</p>
+            </section>
+
+            <dl class="receipt-details" id="receiptDetails"></dl>
+
+            <section class="correction-card" id="receiptCorrectionCard" hidden>
+              <h3 data-i18n="correctionTitle">Need to correct it?</h3>
+              <p id="receiptCorrectionCopy" data-i18n="correctionCopy">If the situation changed or this was sent by mistake, choose one option below.</p>
+              <div class="correction-actions">
+                <button class="ghost-button" type="button" data-report-action="gone" data-i18n="markNoLongerVisibleButton">No longer visible</button>
+                <button class="ghost-button" type="button" data-report-action="withdraw" data-i18n="withdrawUpdateButton">Withdraw update</button>
+              </div>
+            </section>
+
+            <div class="action-row">
+              <button class="primary-button" data-nav="home" data-scroll-target="userReportCard" type="button" data-i18n="viewAlertsButton">View alerts</button>
+              <button class="ghost-button" data-nav="report" type="button" data-i18n="anotherReportButton">Another report</button>
+            </div>
+          </article>
+
+          <article class="screen" id="actionsScreen" data-screen="actions" aria-labelledby="actionsHeading">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="suggestedOptionsEyebrow">Suggested options</p>
+              <h2 id="actionsHeading">Options to consider</h2>
+            </div>
+
+            <section class="route-card">
+              <div class="route-score">
+                <strong>2</strong>
+                <span data-i18n="reportedAreasAvoided">reported areas avoided</span>
+              </div>
+              <div>
+                <h3 data-i18n="mainRoadOption">Main-road option</h3>
+                <p data-i18n="routeCardCopy">Avoids the current alert zone and passes the station and library.</p>
+              </div>
+            </section>
+
+            <div class="suggestion-list">
+              <article class="suggestion-card selected" data-suggestion-card="avoid">
+                <button class="suggestion selected" data-choice="avoid" type="button">
+                  <span class="step">1</span>
+                  <span><strong data-i18n="suggestionOpenRouteTitle">Consider a more public path</strong><small data-i18n="suggestionOpenRouteCopy">Busier, open paths can be easier to assess.</small></span>
+                </button>
+                <div class="suggestion-detail">
+                  <p data-i18n="suggestionRouteDetail">Open route comparison if you want to check options before deciding.</p>
+                  <button class="ghost-button full-width" data-nav="route" type="button" data-i18n="compareRoutesButton">Compare routes</button>
+                </div>
+              </article>
+              <button class="suggestion" data-choice="staffed" type="button">
+                <span class="step">2</span>
+                <span><strong data-i18n="suggestionStaffedTitle">Head toward a staffed place</strong><small data-i18n="suggestionStaffedCopy">Station, library, security desk, or reception if helpful.</small></span>
+              </button>
+              <button class="suggestion" data-choice="wait" type="button">
+                <span class="step">3</span>
+                <span><strong data-i18n="suggestionPauseTitle">Pause if the signal is unclear</strong><small data-i18n="suggestionPauseCopy">Waiting or reassessing may be better than rushing.</small></span>
+              </button>
+            </div>
+
+            <section class="boundary-card urgent">
+              <h3 data-i18n="noSafeRouteTitle">No safe-route promise</h3>
+              <p data-i18n="noSafeRouteCopy">The app can highlight options that avoid currently reported risks, but it never guarantees that any route is safe.</p>
+              <a class="call-link" href="tel:000" data-i18n="callEmergency">If there is immediate danger, call 000</a>
+            </section>
+          </article>
+
+          <article class="screen" id="trustScreen" data-screen="trust" aria-labelledby="trustHeading">
+            <div class="section-heading">
+              <p class="eyebrow" data-i18n="privacyTrustEyebrow">Privacy and trust</p>
+              <h2 id="trustHeading">Privacy-first safety sharing</h2>
+            </div>
+
+            <section class="trust-stack">
+              <article>
+                <span class="trust-icon shield" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <rect x="4" y="5" width="16" height="14" rx="3"></rect>
+                    <circle cx="10" cy="11" r="2"></circle>
+                    <path d="M14 10h3"></path>
+                    <path d="M14 14h3"></path>
+                    <path d="M5 20 20 5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="trustNoProfilesTitle">Situation, not identity</h3>
+                  <p data-i18n="trustNoProfilesCopy">Alerts keep the category and approximate area, not names, photos, or exact positions.</p>
+                </div>
+              </article>
+              <article>
+                <span class="trust-icon receiver" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"></path>
+                    <circle cx="12" cy="12" r="2.5"></circle>
+                    <path d="M5 20 20 5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="trustMovementTitle">Your choice is not broadcast</h3>
+                  <p data-i18n="trustMovementCopy">Checking, waiting, or changing route is not shown back to reporters.</p>
+                </div>
+              </article>
+              <article>
+                <span class="trust-icon timer" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <path d="M12 8v5l3 2"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="trustTemporaryTitle">Old alerts step back</h3>
+                  <p data-i18n="trustTemporaryCopy">Time-limited reports leave the map so old information does not keep steering decisions.</p>
+                </div>
+              </article>
+              <article>
+                <span class="trust-icon limit" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M5 6h14v10H9l-4 4z"></path>
+                    <path d="M8 11h8"></path>
+                    <path d="M5 20 20 5"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 data-i18n="trustNoThreadsTitle">No comment feed</h3>
+                  <p data-i18n="trustNoThreadsCopy">Fixed categories keep updates useful without comments, labels, or speculation.</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="validation-card">
+              <h3 data-i18n="calmDecisionsTitle">Support, not instruction</h3>
+              <p data-i18n="calmDecisionsCopy">WalkWise gives nearby context and options. You choose the next step.</p>
+            </section>
+          </article>
+        </section>
+
+        <div class="alert-sheet-scrim" id="alertSheetScrim" hidden></div>
+        <section class="alert-sheet" id="alertSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+          <button class="sheet-close" id="alertSheetClose" type="button" aria-label="Close alert preview" data-i18n-aria-label="closeAlertPreview">x</button>
+          <div class="sheet-handle" aria-hidden="true"></div>
+          <div class="card-topline">
+            <span class="confidence-pill" id="sheetPill">Several reports</span>
+            <span id="sheetExpiry">18 min left</span>
+          </div>
+          <h2 id="sheetTitle">Reports near Campus Walk</h2>
+          <p id="sheetCopy">Reports are clustered in a general area, not an exact spot.</p>
+          <div class="action-row sheet-actions">
+            <button class="primary-button" id="sheetRouteButton" type="button" data-i18n="viewActionOptionsButton">Action options</button>
+            <button class="ghost-button" id="sheetDetailsButton" type="button" data-i18n="detailsButton">Details</button>
+          </div>
+        </section>
+
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+        <nav class="bottom-nav" aria-label="Prototype navigation" data-i18n-aria-label="prototypeNavigation">
+          <button class="nav-item active" data-nav="home" type="button">
+            <span class="nav-dot home-icon"></span>
+            <span data-i18n="navHome">Home</span>
+          </button>
+          <button class="nav-item" data-nav="report" type="button">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 3.5h8.5L19 8v12.5H6z"></path>
+              <path d="M14.5 3.5V8H19"></path>
+              <path d="M9.5 14h6"></path>
+              <path d="M12.5 11v6"></path>
+            </svg>
+            <span data-i18n="navReport">Report</span>
+          </button>
+          <button class="nav-item" data-nav="trust" type="button">
+            <svg class="nav-svg" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.5 18.5 6v5.4c0 4-2.5 7.1-6.5 9.1-4-2-6.5-5.1-6.5-9.1V6z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span data-i18n="navTrust">Trust</span>
+          </button>
+        </nav>
+      </section>
+
+      <aside class="showcase-panel" aria-label="Prototype notes">
+        <div class="showcase-topline">
+        <p class="eyebrow" id="sideEyebrow">Nearby awareness</p>
+        </div>
+        <h2 id="sideTitle">Help walkers notice nearby risks earlier.</h2>
+        <p class="side-copy" id="sideCopy">WalkWise shows temporary community reports as approximate areas, so students can decide whether to keep walking, wait, or choose another path.</p>
+        <ul id="sideList">
+          <li>Built for students and pedestrians walking alone or after dark.</li>
+          <li>Focuses on temporary walking decisions, not permanent incident records.</li>
+          <li>Keeps exact locations and identities out of the public view.</li>
+        </ul>
+        <div class="showcase-metric" id="sideMetric">
+          <span>Prototype question</span>
+          <strong>Can an early alert help someone make a calmer walking decision?</strong>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js?v=showcase-rubric-1"></script>
+  </body>
+</html>
